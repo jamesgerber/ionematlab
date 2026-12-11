@@ -5,10 +5,8 @@ persistent oldcodes newnames oldnames
 if isempty(oldcodes)
     
     [~,verstring,CPD2024]=ReturnFAOGrossProductionValueData;
-    wd=pwd;
-    cd ~/DataProducts/ext/FAOstat/Production/
+
     CPD=ReadProductionData;
-    cd(wd);
     
     
     oldcodes=unique(CPD.Item_Code);

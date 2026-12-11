@@ -16,7 +16,7 @@ end
 
 persistent  Group Cropname_FAO Cropname_monfreda itemcode;
 if isempty(itemcode)
-    fid=fopen([iddstring '/misc/Reconcile_Monfreda_FAO_cropnames.txt']);
+    fid=fopen([getenv("IONE_DATA_DIR") '/misc/Reconcile_Monfreda_FAO_cropnames.txt']);
     C=textscan(fid,'%s%s%s%s','Delimiter',tab);
     fclose(fid);
     itemcode=C{1};
@@ -105,7 +105,7 @@ switch cropname
    case 'maizefor'
        FAOCropName='Maize, green';
     case 'mate'
-        FAOCropName='Maté';
+        FAOCropName='Matï¿½';
     case 'nutnes'
         FAOCropName='Nuts nes';
     case 'oilseedsnes'
@@ -131,14 +131,10 @@ switch cropname
         FAOCropName='Tangerines, mandarins, clementines, satsumas';
    case 'vegetablenes'
         FAOCropName='Vegetables, fresh nes';
-    case 'chestnut'
-        FAOCropName='Chestnut';
     case 'sourcherry'
         FAOCropName='Cherries, sour';
     case 'stonefruitnes'
         FAOCropName='Fruit, stone nes';
-    case 'chestnut'
-        FAOCropName='Chestnut';
     case 'rubber'
         FAOCropName='Rubber, natural';
     case 'oilseednes'
@@ -155,8 +151,8 @@ if isempty(CPDold)
     [CPD,verstring]=ReturnProductionData;
     CPD=subsetofstructureofvectors(CPD,strmatch('World',CPD.Area));
     CPD=subsetofstructureofvectors(CPD,strmatch('Production',CPD.Element));
-    dpd=DataProductsDir;
-    CPDold=readgenericcsv([dpd '/ext/FAOstat/Production/March18_2021_RevE/Production_Crops_Livestock_E_All_Data_Normalized/Production_Crops_Livestock_E_All_Data_Normalizednq.txt'],1,tab,1);
+    
+    CPDold=readgenericcsv([getenv("GEOSPATIAL_DRIVE") '/SourceData/FAOStat/Production/2021-04-18_version2021-04-18/Production_Crops_Livestock_E_All_Data_(Normalized).csv']);
         
     CPDold=subsetofstructureofvectors(CPDold,strmatch('World',CPDold.Area));
     CPDold=subsetofstructureofvectors(CPDold,strmatch('Production',CPDold.Element));

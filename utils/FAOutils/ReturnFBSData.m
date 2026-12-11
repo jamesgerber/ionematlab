@@ -5,11 +5,10 @@ persistent a
 
 if isempty(a)
 
-    DPD=DataProductsDir;
     
-    a=readgenericcsv([DPD '/ext/FAOstat/FoodBalanceSheets/July2024/FoodBalanceSheets_E_All_Data_Normalizednq.txt'],1,tab,1);
+    a=readgenericcsv([getenv("GEOSPATIAL_DRIVE") '/SourceData/FAOStat/FoodBalances/2026-09-12_version2026-09-21/FoodBalanceSheets_E_All_Data_(Normalized).csv']);
 end
 
-verstring='July_2024';
+verstring='2026-09-21';
 
 FBS=a;

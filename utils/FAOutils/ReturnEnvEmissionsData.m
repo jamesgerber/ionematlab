@@ -5,13 +5,12 @@ function [EED,verstring]=ReturnEnvEmissionsData;
 persistent a
 
 if isempty(a)
-    DPD=DataProductsDir;
-    thissetdir= 'ext/FAOstat/EmissionsIntensities/Dec2024/';
-    a=readgenericcsv([ DPD thissetdir 'Environment_Emissions_intensities_E_All_Data_Normalizednq.txt'],1,tab,1);
+    thissetdir= '/SourceData/FAOStat/EmissionsIntensities/2026-12-09_version2026-11-23/';
+    a=readgenericcsv([ getenv("GEOSPATIAL_DRIVE") thissetdir 'Environment_Emissions_intensities_E_All_Data_(Normalized).csv']);
     a=rmfield(a,'Year_Code');
  %   a=rmfield(a,'Note');
     a=rmfield(a,'Flag');
 end
-verstring='Dec_2024';
+verstring='2026-11-23';
 
 EED=a;

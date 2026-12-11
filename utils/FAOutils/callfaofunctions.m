@@ -1,0 +1,19 @@
+function callfaofunctions()
+
+ReturnProductionData
+ReturnFBSData
+clear
+ReturnEFCData
+ReturnEFLData
+clear
+getFAOCropName2024
+ReadProductionData
+clear
+ReturnSupplyUtilizationAccountsData
+ReturnPriceData
+clear
+FAO2023Names('Wheat')
+ReturnFAOGrossProductionValueData
+ReturnEnvEmissionsData
+clear
+ReturnFAOStatEmissions

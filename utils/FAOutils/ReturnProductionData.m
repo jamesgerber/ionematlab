@@ -5,15 +5,13 @@ function [CPD,verstring]=ReturnProductionData;
 persistent a
 
 if isempty(a)
-    DPD=DataProductsDir;
-    thissetdir= 'ext/FAOstat/Production_Crops_Livestock_E_All_Data_(Normalized)/Oct2024/';
-    a=readgenericcsv([ DPD thissetdir 'Production_Crops_Livestock_E_All_Data_Normalizednq.txt'],1,tab,1);
+    thissetdir= '/SourceData/FAOStat/Production/2026-12-09_version2025-12-31/';
+    a=readgenericcsv([ getenv("GEOSPATIAL_DRIVE") thissetdir 'Production_Crops_Livestock_E_All_Data_(Normalized).csv']);
 
 
     a=rmfield(a,'Year_Code');
-    a=rmfield(a,'Note');
     a=rmfield(a,'Flag');
 end
-verstring='Oct_2024';
+verstring='2025-12-31';
 
 CPD=a;

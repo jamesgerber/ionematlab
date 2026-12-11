@@ -4,14 +4,13 @@ function [PD,verstring]=ReturnPriceData;
 persistent a
 
 if isempty(a)
-    DPD=DataProductsDir;
-    thissetdir= 'ext/FAOstat/Prices/Jan2024/Prices_E_All_Data_(Normalized)/';
-    a=readgenericcsv([ DPD thissetdir 'Prices_E_All_Data_Normalizednq.txt'],1,tab,1);
+    thissetdir= '/SourceData/FAOStat/Prices/2026-12-09_version2026-11-23/';
+    a=readgenericcsv([ getenv("GEOSPATIAL_DRIVE") thissetdir 'Prices_E_All_Data_(Normalized).csv']);
 
 
     a=rmfield(a,'Year_Code');
     a=rmfield(a,'Flag');
 end
-verstring='Jan_2024';
+verstring='2026-11-23';
 
 PD=a;

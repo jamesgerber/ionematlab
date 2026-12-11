@@ -23,13 +23,12 @@ if isempty(a)
 %     a=CPD;
 %     cd(wd)
 % verstring='March18_2021_RevE';
-DPD=DataProductsDir;
 
-a=readgenericcsv([DPD '/ext/FAOstat/ValueOfProduction/Latest/Value_of_Production_E_All_Data_Normalizednq.txt'],1,tab,1);
+a=readgenericcsv([getenv("GEOSPATIAL_DRIVE") '/SourceData/FAOStat/ValueOfProduction/2026-12-09_version2026-05-11/Value_of_Production_E_All_Data_NOFLAG.csv']);
 
 end
 
-verstring='Mar2024';
+verstring='2026-05-11';
 
 
 CPDfull=a;

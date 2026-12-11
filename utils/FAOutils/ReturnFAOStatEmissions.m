@@ -4,12 +4,10 @@ function [FAOStatEmissions,verstring]=ReturnFAOStatEmissions
 persistent a
 
 if isempty(a)
-
-    DPD=DataProductsDir;
     
-    a=readgenericcsv([DPD '/ext/FAOstat/' ...
-        'Emissions/Emissions_Totals_E_All_Data_Oct28_2025/' ...
-        '/Emissions_Totals_E_All_Data_NOFLAGnq.txt'],1,tab,1);
+    a=readgenericcsv([getenv("GEOSPATIAL_DRIVE")  '/SourceData/FAOStat/' ...
+        'Emissions/2026-12-09_version2026-11-23/' ...
+        '/Emissions_Totals_E_All_Data_NOFLAG.csv']);
     a=WideToLong(a);
 
     % let's remove future values, and anything before 1980
@@ -21,6 +19,6 @@ if isempty(a)
 
 end
 
-verstring='Oct 28, 2025'
+verstring='2026-11-23';
 
 FAOStatEmissions=a;

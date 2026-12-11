@@ -4,12 +4,10 @@ function [SUA,verstring]=ReturnSupplyUtilizationAccountsData;
 persistent a
 
 if isempty(a)
-
-    DPD=DataProductsDir;
     
-    a=readgenericcsv([DPD '/ext/FAOstat/SupplyUtilization/Oct5_2024/SUA_Crops_Livestock_E_All_Data_Normalized/SUA_Crops_Livestock_E_All_Data_Normalizednq.txt'],1,tab,1);
+    a=readgenericcsv([getenv("GEOSPATIAL_DRIVE") '/SourceData/FAOStat/SupplyUtilization/2026-12-09_version2026-11-23/SUA_Crops_Livestock_E_All_Data_(Normalized).csv']);
 end
 
-verstring='Oct5_2024';
+verstring='2026-11-23';
 
 SUA=a;

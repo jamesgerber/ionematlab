@@ -13,7 +13,7 @@ Tmax='99';
 persistent C
 
 if isempty(C)
-    C=ReadGenericCSV('croptype_NPK.csv',2);
+    C=readgenericcsv('croptype_NPK.csv',2);
 end
 
 iirow=strmatch(crop,C.CROPNAME,'exact');

@@ -4,7 +4,7 @@
 %  CalculateTotalProduction.m
 
 
-D=ReadGenericCSV([ adstring '/croptype_NPK.csv'],2);
+D=readgenericcsv([ adstring '/croptype_NPK.csv'],2);
 
 %% Generate Croplist
 try
@@ -134,8 +134,8 @@ SP=OpenGeneralNetCDF([ManureBaseDir '/Pmanure.nc']);
 %ExcessNitrogenPerHa_Avg=en./runningarea;
 %ExcessPhosphorusPerHa_Avg=ep./runningarea;
 
-CropArea=OpenNetCDF([iddstring '/Crops2000/Cropland2000_5min.nc']);
-PastArea=OpenNetCDF([iddstring '/Crops2000/Pasture2000_5min.nc']);
+CropArea=opennetcdf([iddstring '/Crops2000/Cropland2000_5min.nc']);
+PastArea=opennetcdf([iddstring '/Crops2000/Pasture2000_5min.nc']);
 
 ca=CropArea.Data;
 pa=PastArea.Data;
@@ -187,7 +187,7 @@ NSSBase.MakePlotDataFile='on';
 
 % Fig 8a
 NSS=NSSBase;
-NSS.LogicalInclude=AreaFilter(runningarea,runningarea);
+NSS.LogicalInclude=areafilter(runningarea,runningarea);
 NSS.caxis=.95;
 NSS.caxis=[0 90];
 NSS.cmap='dark_greens_deep';
@@ -200,7 +200,7 @@ NiceSurfGeneral(totN./fma*1000,NSS);
 
 % Fig 8b
 NSS=NSSBase;
-NSS.LogicalInclude=AreaFilter(runningarea,runningarea);
+NSS.LogicalInclude=areafilter(runningarea,runningarea);
 NSS.caxis=.95;
 NSS.caxis=[0 14];
 NSS.cmap='dark_greens_deep';
@@ -213,7 +213,7 @@ NiceSurfGeneral(totP./fma*1000,NSS);
 % NSS=NSSBase;
 % cmap=finemap('beige_white_blue_deep','','');
 % NSS.Units='kg per ha';
-% NSS.LogicalInclude=AreaFilter(runningarea,runningarea);
+% NSS.LogicalInclude=areafilter(runningarea,runningarea);
 %
 % newmap=TruncateColorMap(cmap,-10,250)
 % NSS.coloraxis=[-10 300];
@@ -226,7 +226,7 @@ NiceSurfGeneral(totP./fma*1000,NSS);
 
 
 NSS=NSSBase;
-NSS.LogicalInclude=AreaFilter(runningarea,runningarea);
+NSS.LogicalInclude=areafilter(runningarea,runningarea);
 cmin=-10;
 cmax=100;
 NSS.cmap=TruncateColorMap(finemap('dark_purple_white_green','',''),cmin,cmax);
@@ -248,7 +248,7 @@ save ExcessNutrientDatasets ExcessNitrogenOnLandscape croplist
 % cmax=100;
 % NSS.cmap=TruncateColorMap(finemap('beige_white_blue_deep','',''),cmin,cmax);
 % NSS.caxis=[cmin cmax];
-% NSS.LogicalInclude=AreaFilter(runningarea,runningarea);
+% NSS.LogicalInclude=areafilter(runningarea,runningarea);
 % NSS.Colorbarfinalplus='on';
 % %NSS.Colorbarminus='on';
 %
@@ -260,7 +260,7 @@ save ExcessNutrientDatasets ExcessNitrogenOnLandscape croplist
 
 
 NSS=NSSBase;
-NSS.LogicalInclude=AreaFilter(runningarea,runningarea);
+NSS.LogicalInclude=areafilter(runningarea,runningarea);
 cmin=-5;
 cmax=60;
 NSS.cmap=TruncateColorMap(finemap('dark_purple_white_green','',''),cmin,cmax);
@@ -277,7 +277,7 @@ NiceSurfGeneral(ExcessPhosphorusPerGridCell./fma,NSS);
 
 ty=OS.SumProduction./(OS.SumArea.*fma); %total yield
 
-LogicalInclude=AreaFilter(runningarea,runningarea) ;
+LogicalInclude=areafilter(runningarea,runningarea) ;
 
 % now excess nitrogen / total yield
 
@@ -352,7 +352,7 @@ NiceSurfGeneral(AppliedPhosphorusPerYield,NSS)
 
 % % now excess phosph / total yield
 %
-% LogicalInclude=AreaFilter(runningarea,runningarea) ;
+% LogicalInclude=areafilter(runningarea,runningarea) ;
 %
 % ExcessPhosphorusPerYield=ExcessPhosphorusPerHA_avg./ty;
 % NSS=NSSBase;
@@ -376,7 +376,7 @@ croparea=runningarea;
 croparea=OS.SumArea;
 % Nitrogen
 ii=(croparea>0 & isfinite(croparea) & croparea < 9e20 & ...
-    isfinite(ExcessNitrogenPerHA_avg));%  & AreaFilter(runningarea,runningarea));
+    isfinite(ExcessNitrogenPerHA_avg));%  & areafilter(runningarea,runningarea));
 
 a=croparea(ii).*fma(ii);
 nrate=ExcessNitrogenPerHA_avg(ii);
@@ -403,7 +403,7 @@ NitrogenRatio=TopTenExcessNitrogen/TotalExcessNitrogen
 
 % Phosphorus
 ii=(croparea>0 & isfinite(croparea) & croparea < 9e20 & ...
-    isfinite(ExcessPhosphorusPerHA_avg) );% & AreaFilter(runningarea,runningarea));
+    isfinite(ExcessPhosphorusPerHA_avg) );% & areafilter(runningarea,runningarea));
 
 a=runningarea(ii).*fma(ii);
 prate=ExcessPhosphorusPerHA_avg(ii);

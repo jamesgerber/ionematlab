@@ -99,7 +99,7 @@ switch modelnumber
 end
 filestr = [iddstring 'ClimateBinAnalysis/YieldModel/' ...
     cropname '_m3yieldmodeldata_' modelname '.csv'];
-MS = ReadGenericCSV(filestr);
+MS = readgenericcsv(filestr);
 
 % initialize yieldlim map output
 yieldlim = nan(4320,2160);

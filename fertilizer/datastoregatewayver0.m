@@ -8,7 +8,7 @@ function DataStructure=DataStoreGateway(varargin)
 %
 %   DS=DataStoreGateway(filestr)
 %   this will execute 
-%   DS=OpenNetCDF(filestr)
+%   DS=opennetcdf(filestr)
 %
 if nargout==0
   disp(['storing data for ' titlestr])
@@ -21,5 +21,5 @@ if nargout==0
 else
   disp(['retrieving data for ' titlestr])
   filestr=varargin{1};
-  DataStructure = OpenNetCDF(filestr);
+  DataStructure = opennetcdf(filestr);
 end

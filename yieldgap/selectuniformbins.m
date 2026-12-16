@@ -9,7 +9,7 @@ function BinEdges=SelectUniformBins(DataVector,NumBins);
 %  EXAMPLE
 %      SelectUniformBins(AnnualPrecip(LandMaskIndices),10);
 %     
-%    See Also:  GenerateJointDist MakeClimateSpace
+%    See Also:  generatejointdist MakeClimateSpace
 if size(DataVector(:),2)>1
 error('This appears to be a matrix not a vector.  See syntax.')
 end

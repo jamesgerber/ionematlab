@@ -8,7 +8,7 @@ for N=[10]
 x=linspace(0,10000,N+1);
 GDDBinEdges=[x(1:end-1) 13000];
 
-[Long,Lat,WorldClimprec]=OpenNetCDF('/Library/IonE/data/Climate/WorldClim_5min_prec.nc');
+[Long,Lat,WorldClimprec]=opennetcdf('/Library/IonE/data/Climate/WorldClim_5min_prec.nc');
 WorldClimprec=sum(WorldClimprec,4);
 
 for Temp=[5 8 0];
@@ -49,18 +49,18 @@ GDDTempstr=num2str(Temp);
 
 
 
- [Long,Lat,GDD]=OpenNetCDF(['~jsgerber/sandbox/jsg003_YieldGapWork/' ...
+ [Long,Lat,GDD]=opennetcdf(['~jsgerber/sandbox/jsg003_YieldGapWork/' ...
 		    'GDDLibrary/GDD' GDDTempstr '.nc']);
 
 switch WetFlag
   case 'prec_on_gdd'
-   [Long,Lat,PrecOnGDD]=OpenNetCDF(['/Users/jsgerber/sandbox/jsg003_YieldGapWork/GDDLibrary/PrecWhenGDD' ...
+   [Long,Lat,PrecOnGDD]=opennetcdf(['/Users/jsgerber/sandbox/jsg003_YieldGapWork/GDDLibrary/PrecWhenGDD' ...
 		    GDDTempstr '.nc']);
  Prec=PrecOnGDD;
  case 'prec'
   Prec=WorldClimprec;
  case 'aei'
-  [Long,Lat,aei]=OpenNetCDF(['/Users/jsgerber/sandbox/' ...
+  [Long,Lat,aei]=opennetcdf(['/Users/jsgerber/sandbox/' ...
 		    'jsg003_YieldGapWork/5min_aei.nc']);
  Prec=aei;
  otherwise

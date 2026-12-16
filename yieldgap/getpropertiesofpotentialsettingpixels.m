@@ -42,7 +42,7 @@ for j=1:length(ibins)
     governingvarvalue(j)=nansum(v(kk).*a(kk))./nansum(a(kk));
     
     if length(find(kk)) > 0
-   [CountryNumbers,CountryNames]=GetCountry5min(kkindicesintomap);
+   [CountryNumbers,CountryNames]=getcountry5min(kkindicesintomap);
 %   [CountryNumbers,CountryNames]=GetCountry(kkindicesintomap);
  
   modalcountrynumber=mode(CountryNumbers);

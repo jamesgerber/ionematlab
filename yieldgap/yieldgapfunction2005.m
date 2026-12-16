@@ -112,7 +112,7 @@ else
     %%% Preliminaries
     
     % Get Area per grid cell
-    [Long,Lat,FiveMinGridCellAreas]=GetFiveMinGridCellAreas;
+    [Long,Lat,FiveMinGridCellAreas]=getfivemingridcellareas;
     [Lat2d,Long2d]=meshgrid(Lat,Long);
     
     
@@ -156,14 +156,14 @@ else
     end
     
     %% read in crop netCDF file, extract area fraction.
-    CropData=OpenNetCDF(croppath);
+    CropData=opennetcdf(croppath);
     AreaFraction=CropData.Data(:,:,1);
     AreaFraction(AreaFraction>1e10)=NaN;
     
     %%% now read in 2005 Yields
     %Yield=CropData.Data(:,:,2);
     yieldpath=[IoneDataDir '/yield2005/' cropname '2005_5min.nc'];
-    yielddata=OpenNetCDF(yieldpath);
+    yielddata=opennetcdf(yieldpath);
     Yield=yielddata.Data(:,:,2);
     
     

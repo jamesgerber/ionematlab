@@ -76,7 +76,7 @@ N  =ClimateSpaceN;
 %%% Preliminaries
 
 % Get Area per grid cell 
-[Long,Lat,FiveMinGridCellAreas]=GetFiveMinGridCellAreas;
+[Long,Lat,FiveMinGridCellAreas]=getfivemingridcellareas;
 [Lat2d,Long2d]=meshgrid(Lat,Long);
 
 
@@ -107,7 +107,7 @@ if QuietFlag==0
 end
 
 %% read in crop netCDF file, extract area fraction.
-CropData=OpenNetCDF(croppath);
+CropData=opennetcdf(croppath);
 AreaFraction=CropData.Data(:,:,1);
 AreaFraction(find(AreaFraction>1e10))=NaN;
 
@@ -119,7 +119,7 @@ Production=CultivatedArea.*Yield;
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Get GDD and TMI
 SystemGlobals
-[Long,Lat,TMI]=OpenNetCDF([DERIVEDCLIMATEDATAPATH '/TMI.nc']);
+[Long,Lat,TMI]=opennetcdf([DERIVEDCLIMATEDATAPATH '/TMI.nc']);
 
 
 %% find GDD Temp
@@ -128,7 +128,7 @@ GDDTempstr=a(end-6);
 Nstr=int2str(N);
 GDDFile=[];
 
-[Long,Lat,GDD]=OpenNetCDF([DERIVEDCLIMATEDATAPATH 'GDD' GDDTempstr '.nc']);
+[Long,Lat,GDD]=opennetcdf([DERIVEDCLIMATEDATAPATH 'GDD' GDDTempstr '.nc']);
 
 
 
@@ -182,7 +182,7 @@ for j=1:length(TMIvals)-1;
     y=Yield(ii);
     area=CultivatedArea(ii);
     TotalAreaThisSlice(j)=sum(CultivatedArea(ii));
-    [jp,GDDbins,TMIbins]=GenerateJointDist(g,y,30,30,area);
+    [jp,GDDbins,TMIbins]=generatejointdist(g,y,30,30,area);
     set(gcf,'renderer','zbuffer')
     subplot(4,3,j)
     cs=surface(double(GDDbins),double(TMIbins),double(jp).');

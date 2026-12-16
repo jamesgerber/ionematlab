@@ -4,7 +4,7 @@
 
 % make Global Map script with reference to soil type
 
-[Long,Lat,SQI]=OpenNetCDF('~/sandbox/jsg_018_HarmonisedWorldSoilDatabase/HWSD_CompositeSQI.nc');
+[Long,Lat,SQI]=opennetcdf('~/sandbox/jsg_018_HarmonisedWorldSoilDatabase/HWSD_CompositeSQI.nc');
 
 for j=1:3
     switch j

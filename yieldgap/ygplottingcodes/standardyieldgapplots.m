@@ -10,7 +10,7 @@ function StandardYieldGapPlots(FS,OS,fileroot)
 yg=OS.potentialyield-OS.Yield;
 yg(yg<0)=0;
 
-ii=AreaFilter(OS.Area,OS.Area);
+ii=areafilter(OS.Area,OS.Area);
 
 nsg(yg,'title',[' ' OS.cropname ' yield gap ' ],...
     'cmap','revnmstoplight',...

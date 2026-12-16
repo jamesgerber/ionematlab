@@ -31,7 +31,7 @@ function [BinMatrix,TempBins,WaterBins,ClimateDefs,CDS]=...
 %       definitions.
 %       CDS is a climate definition structure
 %
-%     See Also  SelectUniformBins GenerateJointDist
+%     See Also  SelectUniformBins generatejointdist
 %     
 if nargin==0;help(mfilename);return;end
 
@@ -56,7 +56,7 @@ BinMatrix=LogicalMask*0;   %Initialize
 
 
 
-ii=find(LandMaskLogical);
+ii=find(landmasklogical);
 
 T=Temp(ii);
 W=Water(ii);

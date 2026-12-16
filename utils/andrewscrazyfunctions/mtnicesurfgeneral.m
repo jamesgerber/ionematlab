@@ -396,7 +396,7 @@ OceanVal=coloraxis(1)-minstep;
 NoDataLandVal=coloraxis(2)+minstep;
 
 %Any points off of the land mask must be set to ocean color.
-land=LandMaskLogical(Data);
+land=landmasklogical(Data);
 ii=(land==0);
 Data(ii)=OceanVal;
 
@@ -415,7 +415,7 @@ if isequal(plotflag,'off')   %if nargout ~= 0, need to keep going so as to defin
     return
 end
 
-%%%%%  this didn't work because of an incompatibility with AddStates in
+%%%%%  this didn't work because of an incompatibility with addstates in
 %%%%%  IoneSurf.   The idea here was to only plot a part of the globe so as
 %%%%%  to make these mappings faster.
 % Check to see if lat/long is limited
@@ -457,15 +457,15 @@ caxis([(cmin-minstep)  (cmax+minstep)]); %don't change unless see above
 %     case {'off','none'}
 %         % do nothing
 %     case {'bric','bricnafta','nafta'}
-%         AddStates(0.05,gcf,'bricnafta',-mean(longlatbox(3:4)),-mean(longlatbox(1:2)));
+%         addstates(0.05,gcf,'bricnafta',-mean(longlatbox(3:4)),-mean(longlatbox(1:2)));
 %     case {'world','lev0'}
-%         AddStates(0.05,gcf,'all',-mean(longlatbox(3:4)),-mean(longlatbox(1:2)));
+%         addstates(0.05,gcf,'all',-mean(longlatbox(3:4)),-mean(longlatbox(1:2)));
 %     case {'gadm0'}
-%         AddStates(0.05,gcf,'gadm0',-mean(longlatbox(3:4)),-mean(longlatbox(1:2)));
+%         addstates(0.05,gcf,'gadm0',-mean(longlatbox(3:4)),-mean(longlatbox(1:2)));
 %     case {'gadm1'}
-%         AddStates(0.05,gcf,'gadm1',-mean(longlatbox(3:4)),-mean(longlatbox(1:2)));
+%         addstates(0.05,gcf,'gadm1',-mean(longlatbox(3:4)),-mean(longlatbox(1:2)));
 %     otherwise
-%         error(['have not yet implemented this in AddStates'])
+%         error(['have not yet implemented this in addstates'])
 % end
 
 
@@ -651,15 +651,15 @@ MaxNumFigs=callpersonalpreferences('maxnumfigsNSG');
 %     case {'off','none'}
 %         % do nothing
 %     case {'bric','bricnafta','nafta'}
-%         AddStates(0.05,gcf,'bricnafta',-mean(longlatbox(3:4)),-mean(longlatbox(1:2)));
+%         addstates(0.05,gcf,'bricnafta',-mean(longlatbox(3:4)),-mean(longlatbox(1:2)));
 %     case {'world','lev0'}
-%         AddStates(0.05,gcf,'all',-mean(longlatbox(3:4)),-mean(longlatbox(1:2)));
+%         addstates(0.05,gcf,'all',-mean(longlatbox(3:4)),-mean(longlatbox(1:2)));
 %     case {'gadm0'}
-%         AddStates(0.05,gcf,'gadm0',-mean(longlatbox(3:4)),-mean(longlatbox(1:2)));
+%         addstates(0.05,gcf,'gadm0',-mean(longlatbox(3:4)),-mean(longlatbox(1:2)));
 %     case {'gadm1'}
-%        AddStates(0.05,gcf,'gadm1',-mean(longlatbox(3:4)),-mean(longlatbox(1:2)));
+%        addstates(0.05,gcf,'gadm1',-mean(longlatbox(3:4)),-mean(longlatbox(1:2)));
 %      otherwise
-%        error(['have not yet implemented this in AddStates'])
+%        error(['have not yet implemented this in addstates'])
 % end
 
 

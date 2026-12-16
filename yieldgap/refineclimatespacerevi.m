@@ -11,7 +11,7 @@ function [CDSnew]=RefineClimateSpaceRevI(Heat,Prec, ...
 
 CDSnew=CDS;
 
-%LogicalGoodArea=AreaFilter(Area,Area);
+%LogicalGoodArea=areafilter(Area,Area);
 DataQualityGood=(isfinite(Area) & Area>eps & isfinite(Heat) & isfinite(Prec) );
 %DataQualityGood =DataQualityGood & LogicalGoodArea;
 

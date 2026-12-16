@@ -31,7 +31,7 @@ if nargin < 6
     DS = getdata(cropname);
     areamap = DS.Data(:,:,1);
     areamap(areamap > 10) = NaN;
-    areamap = areamap .* GetFiveMinGridCellAreas;
+    areamap = areamap .* getfivemingridcellareas;
 end
 
 % identify grid cells to examine

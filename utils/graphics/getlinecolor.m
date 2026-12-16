@@ -27,7 +27,7 @@ if nargin==2
     Nsteps=15;
 end
 %if ischar(cmap)
-%    cmap=ReadTiffCmap([iddstring '/misc/colormaps/' cmap '.tiff']);
+%    cmap=readtiffcmap([iddstring '/misc/colormaps/' cmap '.tiff']);
 %end
 
 cmapnew=finemap(cmap,'','');

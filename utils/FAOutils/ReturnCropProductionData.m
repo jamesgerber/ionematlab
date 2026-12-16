@@ -3,7 +3,7 @@ function [CPD,verstring]=ReturnCropProductionData;
 
 [c,verstring]=ReturnProductionData;
 
-if ~isequal(verstring,'Oct_2024')
+if ~isequal(verstring,'Dec_2025')
     error(' you have updated FAO productiond data. confirm that the item_codes hardwired here haven''t changed')
 end
 

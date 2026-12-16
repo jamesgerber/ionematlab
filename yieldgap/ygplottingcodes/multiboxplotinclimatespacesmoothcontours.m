@@ -50,7 +50,7 @@ end
  
 
 W=CultivatedArea(IsValidData); %Weight is the area, but only for these points.
-[jp,xbins,ybins,XBinEdges,YBinEdges]=GenerateJointDist(Heat(IsValidData),Prec(IsValidData),xbins,ybins,W);
+[jp,xbins,ybins,XBinEdges,YBinEdges]=generatejointdist(Heat(IsValidData),Prec(IsValidData),xbins,ybins,W);
 
 % need to create ContourMask
 

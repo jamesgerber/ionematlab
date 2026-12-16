@@ -1,7 +1,7 @@
-function [jp,xbins,ybins,XBinEdges,YBinEdges]=GenerateJointDist(X,Y,XBinEdges,YBinEdges,Weight);
+function [jp,xbins,ybins,XBinEdges,YBinEdges]=generatejointdist(X,Y,XBinEdges,YBinEdges,Weight);
 % GENERATEJOINTDIST - Generate joint distribution of two vectors
 %
-%  [jp,xbins,ybins]=GenerateJointDist(X,Y,XBinEdges,YBinEdges,Weight);
+%  [jp,xbins,ybins]=generatejointdist(X,Y,XBinEdges,YBinEdges,Weight);
 %
 %
 %  Syntax Notes:

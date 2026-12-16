@@ -8,7 +8,7 @@ function varargout=DataStoreGateway(name,data)
 %
 %   DS=DataStoreGateway(filestr)
 %   this will execute 
-%   DS=OpenNetCDF(filestr)
+%   DS=opennetcdf(filestr)
 %
 
 if nargout==1

@@ -13,7 +13,7 @@ if nargin<7
 end
 
 
-[Long,Lat,Soils]=OpenNetCDF([iddstring '/HarmonisedSoils/HWSD_CategoricalCSQI.nc']);
+[Long,Lat,Soils]=opennetcdf([iddstring '/HarmonisedSoils/HWSD_CategoricalCSQI.nc']);
 iiOcean=(Soils==0 | Soils==7);
 iiGood=(Soils==1);
 iiMed=(Soils==2);
@@ -29,7 +29,7 @@ if nargin<8
 end
 
 W=CultivatedArea(IsValidData); %Weight is the area, but only for these points.
-%[jp,xbins,ybins,XBinEdges,YBinEdges]=GenerateJointDist(Heat(IsValidData),Prec(IsValidData),Nsurface,Nsurface+10,W);
+%[jp,xbins,ybins,XBinEdges,YBinEdges]=generatejointdist(Heat(IsValidData),Prec(IsValidData),Nsurface,Nsurface+10,W);
 
 
 
@@ -55,7 +55,7 @@ for SoilCategory=1:3;
     W=CultivatedArea(IsValidData);
     SoilClassArea=sum(W);
     %Weight is the area, but only for these points.
-    [jp,xbins,ybins,XBinEdges,YBinEdges]=GenerateJointDist(Heat(IsValidData),Prec(IsValidData),Nsurface,Nsurface+10,W);
+    [jp,xbins,ybins,XBinEdges,YBinEdges]=generatejointdist(Heat(IsValidData),Prec(IsValidData),Nsurface,Nsurface+10,W);
     
     
     

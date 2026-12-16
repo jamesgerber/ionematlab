@@ -1268,7 +1268,7 @@ Y(jj) = [];
 areas(jj) = [];
 tmp = maxyield./50;
 binedges = 0:tmp:maxyield;
-[jp,xbins,ybins]= GenerateJointDist(X,Y,binedges,binedges,areas./1000);
+[jp,xbins,ybins]= generatejointdist(X,Y,binedges,binedges,areas./1000);
 figure;
 set(gcf,'renderer','zbuffer');
 cs=surface(xbins,ybins,jp.');

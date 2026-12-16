@@ -22,10 +22,10 @@ disp(['You are running version ' verno ' of fertilizermaps'])
 %% read input files
 
 disp('Reading input CSV files')
-% ReadGenericCSV.m converts a CSV file into a MATLAB structure where each
+% readgenericcsv.m converts a CSV file into a MATLAB structure where each
 % column of the CSV file becomes an element of the structure.
 % load fertinput;
-inputfile = ReadGenericCSV('subnationalfert2.csv');
+inputfile = readgenericcsv('subnationalfert2.csv');
 countrycodes = unique(inputfile.ctry_code);
 tmp = strmatch('new',countrycodes); % remove any "new_snu" issues
 countrycodes(tmp) = [];
@@ -39,10 +39,10 @@ if ~exist('htable')
     end
 end
 
-cropinput = ReadGenericCSV('proxylist.csv');
+cropinput = readgenericcsv('proxylist.csv');
 datalist = cropinput.datalist;
 proxylist = cropinput.proxylist;
-faoinput = ReadGenericCSV('FAO_0307avg.csv');
+faoinput = readgenericcsv('FAO_0307avg.csv');
 
 fao_ctries = unique(faoinput.ctry_codes);
 fao_ctries = fao_ctries(2:length(fao_ctries)); % NOTE: DOING THIS B/C
@@ -50,14 +50,14 @@ fao_ctries = fao_ctries(2:length(fao_ctries)); % NOTE: DOING THIS B/C
 disp('Reading input netCDF files')
 SystemGlobals;
 path = [IoneDataDir 'misc/area_ha_5min.nc'];
-[DS] = OpenNetCDF(path);
+[DS] = opennetcdf(path);
 gridcellareas = DS.Data;
 path = [IoneDataDir 'AdminBoundary2005/Raster_NetCDF/3_M3lcover_5min/' ...
     'admincodes.csv'];
-admincodes = ReadGenericCSV(path);
+admincodes = readgenericcsv(path);
 path = [IoneDataDir 'AdminBoundary2005/Raster_NetCDF/3_M3lcover_5min/' ...
     'admin_5min.nc'];
-[DS] = OpenNetCDF(path);
+[DS] = opennetcdf(path);
 AdminGrid = DS.Data;
 load 5mincountries; % load 5min co_outlines for countries, plus the
 % corresponding lookup tables - co_codes (country codes) and co_numbers,

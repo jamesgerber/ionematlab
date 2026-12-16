@@ -40,7 +40,7 @@ catch
     error(['can''t find directory ' SaveFileNameBaseDir])
 end
 
-[Long,Lat,FiveMinGridCellAreas]=GetFiveMinGridCellAreas;
+[Long,Lat,FiveMinGridCellAreas]=getfivemingridcellareas;
 
 try
     [Long,Lat,cSQI]=getdata(['HWSD_CategoricalCSQI_' csqirev]);
@@ -81,7 +81,7 @@ for N=Nspace;
         
         
         %% read in crop netCDF file, extract area fraction.
-        CropData=OpenNetCDF(croppath);
+        CropData=opennetcdf(croppath);
         
         
         AreaFraction=CropData.Data(:,:,1);
@@ -96,7 +96,7 @@ for N=Nspace;
         CultivatedArea=AreaFraction.*FiveMinGridCellAreas;
         Production=CultivatedArea.*Yield;
         
-        [Long,Lat,WorldClimprec]=OpenNetCDF('/Library/IonE/data/Climate/WorldClim_5min_prec.nc');
+        [Long,Lat,WorldClimprec]=opennetcdf('/Library/IonE/data/Climate/WorldClim_5min_prec.nc');
         WorldClimprec=sum(WorldClimprec,4);
         
         switch jwf
@@ -127,7 +127,7 @@ for N=Nspace;
         if (exist([FileName '.nc'])==2 & exist([FileName '.mat'])==2)
             disp(['Already have ' FileName '.nc'])
         else
-            [Long,Lat,Heat]=OpenNetCDF(['~jsgerber/sandbox/jsg003_YieldGapWork/' ...
+            [Long,Lat,Heat]=opennetcdf(['~jsgerber/sandbox/jsg003_YieldGapWork/' ...
                 'GDDLibrary/' HeatFlag GDDTempstr '.nc']);
             
             switch WetFlag

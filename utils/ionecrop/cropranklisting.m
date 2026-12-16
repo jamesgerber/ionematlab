@@ -49,7 +49,7 @@ for Nouter=1:N-1
         %  end
         
         
-        S=OpenNetCDF([iddstring '/Crops2000/crops/' ThisCrop '_5min.nc' ]);
+        S=opennetcdf([iddstring '/Crops2000/crops/' ThisCrop '_5min.nc' ]);
         Area=S.Data(:,:,1);
         Area(Area>9e9)=-9999;
         

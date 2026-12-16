@@ -1,7 +1,7 @@
 clear DAS
 
 % Get crop information section
-[Long,Lat,FiveMinGridCellAreas]=OpenNetCDF(['/Users/jsgerber/sandbox/jsg003_YieldGapWork/' ...
+[Long,Lat,FiveMinGridCellAreas]=opennetcdf(['/Users/jsgerber/sandbox/jsg003_YieldGapWork/' ...
     'YieldGap/area_ha_5min.nc']);
 
 csqirev='Ar2';
@@ -41,7 +41,7 @@ for N=[5 10]
                 
                 
                 %% read in crop netCDF file, extract area fraction.
-                CropData=OpenNetCDF(croppath);
+                CropData=opennetcdf(croppath);
                 
                 
                 AreaFraction=CropData.Data(:,:,1);
@@ -56,7 +56,7 @@ for N=[5 10]
                 CultivatedArea=AreaFraction.*FiveMinGridCellAreas;
                 Production=CultivatedArea.*Yield;
                 
-                [Long,Lat,WorldClimprec]=OpenNetCDF('/Library/IonE/data/Climate/WorldClim_5min_prec.nc');
+                [Long,Lat,WorldClimprec]=opennetcdf('/Library/IonE/data/Climate/WorldClim_5min_prec.nc');
                 WorldClimprec=sum(WorldClimprec,4);
                 
                 switch jwf
@@ -85,18 +85,18 @@ for N=[5 10]
                 if exist([FileName '.nc'])==2
                     disp(['Already have ' FileName '.nc'])
                 else
-                    [Long,Lat,Heat]=OpenNetCDF(['~jsgerber/sandbox/jsg003_YieldGapWork/' ...
+                    [Long,Lat,Heat]=opennetcdf(['~jsgerber/sandbox/jsg003_YieldGapWork/' ...
                         'GDDLibrary/' HeatFlag GDDTempstr '.nc']);
                     
                     switch WetFlag
                         case 'prec_on_gdd'
-                            [Long,Lat,PrecOnGDD]=OpenNetCDF(['/Users/jsgerber/sandbox/jsg003_YieldGapWork/GDDLibrary/PrecWhenGDD' ...
+                            [Long,Lat,PrecOnGDD]=opennetcdf(['/Users/jsgerber/sandbox/jsg003_YieldGapWork/GDDLibrary/PrecWhenGDD' ...
                                 GDDTempstr '.nc']);
                             Prec=PrecOnGDD;
                         case 'prec'
                             Prec=WorldClimprec;
                         case 'aei'
-                            [Long,Lat,aei]=OpenNetCDF(['/Users/jsgerber/sandbox/' ...
+                            [Long,Lat,aei]=opennetcdf(['/Users/jsgerber/sandbox/' ...
                                 'jsg003_YieldGapWork/5min_aei.nc']);
                             Prec=aei;
                         case 'TMI'

@@ -185,5 +185,5 @@ h=meshm(Data.',R);
 		text(0,-1.85,0,Title,'HorizontalAlignment','center');
 		showaxes('hide')
 		caxis(colorvals);
-        AddStates(.1);
+        addstates(.1);
 		h=gcf;

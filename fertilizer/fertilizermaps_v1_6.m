@@ -43,7 +43,7 @@ disp(['You are running version ' verno ' of fertilizermaps'])
 %% read input files
 
 % load fertilizer data file
-inputfile = ReadGenericCSV('subnationalfert4.csv');
+inputfile = readgenericcsv('subnationalfert4.csv');
 save fertinput
 % load fertinput
 
@@ -57,24 +57,24 @@ save fertinput
 
 % load crop proxy list (this equates an entry in the fertilizer data file
 % to a spatially-explicit map from Monfreda et al 2008.
-cropinput = ReadGenericCSV('proxylist.csv');
+cropinput = readgenericcsv('proxylist.csv');
 datalist = cropinput.datalist;
 proxylist = cropinput.proxylist;
 
 % load FAO average consumption data centered on the year 2000. **NOTE: b/c
 % FAO only goes back to 2002(?), we must calibrate to data from 2002-03.
-faoinput = ReadGenericCSV('FAO_0307avg.csv');
+faoinput = readgenericcsv('FAO_0307avg.csv');
 fao_ctries = unique(faoinput.ctry_codes);
 
 % load input netcdfs
 disp('Reading input netCDF files')
 SystemGlobals;
 path = [IoneDataDir 'misc/area_ha_5min.nc'];
-[DS] = OpenNetCDF(path);
+[DS] = opennetcdf(path);
 gridcellareas = DS.Data;
 
 % load World Bank income classification info
-WB = ReadGenericCSV('wbiclass.csv');
+WB = readgenericcsv('wbiclass.csv');
 
 
 
@@ -165,7 +165,7 @@ croplist = unique(tmp(:));
 cropname = 'crop_2000';
 x = ([cropname '_5min.nc']);
 path = [IoneDataDir 'Crops2000/crops/' x];
-[DS] = OpenNetCDF(path);
+[DS] = opennetcdf(path);
 areamap = DS.Data(:,:,1);
 jj = find(areamap>1e20);
 areamap(jj) = NaN;
@@ -230,7 +230,7 @@ for i = 1:length(croplist);
     else
         x = ([cropname '_5min.nc']);
         path = [IoneDataDir 'Crops2000/crops/' x];
-        [DS] = OpenNetCDF(path);
+        [DS] = opennetcdf(path);
         areamap = DS.Data(:,:,1);
         jj = find(areamap>1e20);
         areamap(jj) = NaN;
@@ -798,7 +798,7 @@ for n = 1:3
         ' of similar economic status']);
     
     path = [IoneDataDir 'misc/wbiclass.csv'];
-    WBI = ReadGenericCSV(path);
+    WBI = readgenericcsv(path);
     
     WBIhtable = java.util.Properties;
     for j=1:length(WBI.countrycode);

@@ -47,7 +47,7 @@ catch
     error(['can''t find directory ' SaveFileNameBaseDir])
 end
 
-[Long,Lat,FiveMinGridCellAreas]=GetFiveMinGridCellAreas;
+[Long,Lat,FiveMinGridCellAreas]=getfivemingridcellareas;
 
 for N=Nspace;
     for jcrop=1:length(CropNames);
@@ -167,7 +167,7 @@ for N=Nspace;
                 save([FileName],'FileName','im');
                 
                 
-                [Long,Lat,Heat]=OpenNetCDF([GDDBaseDir ...
+                [Long,Lat,Heat]=opennetcdf([GDDBaseDir ...
                     HeatFlag GDDTempstr '.nc']);
                 
                 switch WetFlag
@@ -262,7 +262,7 @@ for N=Nspace;
           %          'ContourStructure');
                 %     DAS.Description=['Climate Space Library, Revision ' Rev '. ' datestr(now)];
                 %     WriteNetCDF(Long,Lat,single(BinMatrix),'ClimateMask',[FileName '.nc'],DAS);
-                %     S=OpenNetCDF([FileName '.nc']);
+                %     S=opennetcdf([FileName '.nc']);
                 %     dos(['gzip  ' FileName '.nc']);
             
                 BinMatrixVector=BinMatrix(agrimasklogical);

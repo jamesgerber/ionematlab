@@ -10,7 +10,7 @@ function MakeGlobalOverlay(Data,colormap,coloraxis,FullFileName,BaseTransparency
 %  Example
 %
 % SystemGlobals
-%   S=OpenNetCDF([iddstring '/Crops2000/crops/maize_5min.nc'])
+%   S=opennetcdf([iddstring '/Crops2000/crops/maize_5min.nc'])
 % 
 %   Area=S.Data(:,:,1);
 %   Yield=S.Data(:,:,2);
@@ -113,4 +113,4 @@ imagearray=newimagearray;
 
 imagearray=uint8(imresize(imagearray,1));  %andrew had this at .1  not sure why
 % image(imagearray)
- imwrite(imagearray,FullFileName,'png','Alpha',uint8(EasyInterp2(Alpha*255,1)));
+ imwrite(imagearray,FullFileName,'png','Alpha',uint8(easyinterp2(Alpha*255,1)));

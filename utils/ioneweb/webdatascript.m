@@ -8,7 +8,7 @@ mkdir('outfiles/yield');
 load list
 % loads a list of the names of each crop (maize, vegetablenes, etc)
 
-tmp=OpenNetCDF([iddstring 'Crops2000/Crops/' list{1} '_5min.nc']);
+tmp=opennetcdf([iddstring 'Crops2000/Crops/' list{1} '_5min.nc']);
 
 % create 2D 4320x2160 matrices of lat and long values
 Long1=zeros(4320,2160);

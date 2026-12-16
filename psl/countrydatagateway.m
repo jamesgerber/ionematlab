@@ -11,7 +11,7 @@ function OS=countrydatagateway(year,code,codeID,fieldlist);
 
 persistent countrycodes
 if isempty(countrycodes)
-    countrycodes=ReadGenericCSV('/psldata/humangeography/admincodes/countrycodes_RevB.txt',2,tab,1);
+    countrycodes=readgenericcsv('/psldata/humangeography/admincodes/countrycodes_RevB.txt',2,tab,1);
 end
 
 

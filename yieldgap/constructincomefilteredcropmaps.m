@@ -22,7 +22,7 @@ for CropNo=[1];
     
     
     
-    S=OpenNetCDF([iddstring '/Crops2000/crops/' name '_5min.nc']);
+    S=opennetcdf([iddstring '/Crops2000/crops/' name '_5min.nc']);
     
     a=S.Data(:,:,1);
     y=S.Data(:,:,2);
@@ -73,7 +73,7 @@ M=getdata('maize');
 a=M.Data(:,:,1);
 y=M.Data(:,:,2);
 a(a>5)=0;
-a=a.*GetFiveMinGridCellAreas;
+a=a.*getfivemingridcellareas;
 
 
 ii_lo=getOECDincomeoutline('low');
@@ -93,7 +93,7 @@ S=getdata('soybean');
 a=S.Data(:,:,1);
 y=S.Data(:,:,2);
 a(a>5)=0;
-a=a.*GetFiveMinGridCellAreas;
+a=a.*getfivemingridcellareas;
 
 sum(a(ii_hi))/1e6
 sum(a(ii_um))/1e6

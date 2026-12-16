@@ -73,14 +73,14 @@ ExtraInfo.SubversionLCRevString=LCRevString;
 
 
 if isempty(D)
-    D=ReadGenericCSV([adstring 'croptype_NPK.csv'],2);
+    D=readgenericcsv([adstring 'croptype_NPK.csv'],2);
     NDS=OpenGeneralNetCDF([iddstring '/misc/NitrogenDeposition/NOyTDEP_S1_5min.nc']);
     Ndep=NDS(1).Data;
     Ndep(Ndep<-9000)=0;
     
-    tha=OpenNetCDF([iddstring '/Crops2000/processeddata/TotalHarvestedArea.nc']);
+    tha=opennetcdf([iddstring '/Crops2000/processeddata/TotalHarvestedArea.nc']);
     
-    tca=OpenNetCDF([iddstring '/Crops2000/Cropland2000_5min.nc']);
+    tca=opennetcdf([iddstring '/Crops2000/Cropland2000_5min.nc']);
     
     correctionfactor=tca.Data./tha.Data;
     
@@ -110,7 +110,7 @@ Nfixer=D.Nfix_High{ii};
 %Nfixer
 
 % open crop data
-CS=OpenNetCDF([iddstring '/crops2000/crops/' crop ...
+CS=opennetcdf([iddstring '/crops2000/crops/' crop ...
     '_5min.nc']);
 Area=CS.Data(:,:,1);
 if newyieldmapflag == 0
@@ -119,16 +119,16 @@ if newyieldmapflag == 0
 end
 
 iigood=(CropMaskLogical & Area > 0 & Yield < 9e9);
-Production=Area.*Yield.*GetFiveMinGridCellAreas;
+Production=Area.*Yield.*getfivemingridcellareas;
 totalProduction=sum(Production(iigood));
 
 %% find 30th and 60th percentile weighted yields
-Y30=AreaWeightedPercentile(Area(iigood).*GetFiveMinGridCellAreas(iigood),Yield(iigood),.375);
-Y60=AreaWeightedPercentile(Area(iigood).*GetFiveMinGridCellAreas(iigood),Yield(iigood),.625);
+Y30=AreaWeightedPercentile(Area(iigood).*getfivemingridcellareas(iigood),Yield(iigood),.375);
+Y60=AreaWeightedPercentile(Area(iigood).*getfivemingridcellareas(iigood),Yield(iigood),.625);
 
 % here is some code to make sure that areas work out as expected
 %ii=find(Yield >= Y60 & Yield > 0 & Area > 0 & Area < 10);
-%sum(sum(Area(ii).*GetFiveMinGridCellAreas(ii)))
+%sum(sum(Area(ii).*getfivemingridcellareas(ii)))
 
 %%
 DryFraction=D.Dry_Fraction(ii);
@@ -227,7 +227,7 @@ else
     
     
     %% now add manure Nitrogen
-    DS=OpenNetCDF([iddstring 'manure/apprates/' crop 'NapprateFromManure.nc']);
+    DS=opennetcdf([iddstring 'manure/apprates/' crop 'NapprateFromManure.nc']);
     x=DS.Data(:,:,1);
     x(~isfinite(x))=0;
     x(x>9e9)=0;
@@ -311,7 +311,7 @@ else
     
     %% now add manure Phosphorus
     %load(['./CropSpecificManureAdditions/ncmat/PhosphorusFromManure' crop '.mat']);
-    DS=OpenNetCDF([iddstring 'manure/apprates/' crop 'PapprateFromManure.nc']);
+    DS=opennetcdf([iddstring 'manure/apprates/' crop 'PapprateFromManure.nc']);
     
     x=DS.Data(:,:,1);
     x(~isfinite(x))=0;
@@ -357,7 +357,7 @@ else
     
 % % %     %% now add manure Potassium
 % % %     %load(['./CropSpecificManureAdditions/ncmat/PotassiumFromManure' crop '.mat']);
-% % %     DS=OpenNetCDF([iddstring 'manure/apprates/' crop 'KapprateFromManure.nc']);
+% % %     DS=opennetcdf([iddstring 'manure/apprates/' crop 'KapprateFromManure.nc']);
 % % %     
 % % %     x=DS.Data(:,:,1);
 % % %     x(~isfinite(x))=0;

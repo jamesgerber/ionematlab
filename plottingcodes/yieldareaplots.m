@@ -8,7 +8,7 @@ function YieldAreaPlots(crop,PFS,NSSBase,ExternalMask)
 %  clear NSSBase
 %  NSSBase.fastplot='on';
 %
-%  PFS.AreaFilter=1;
+%  PFS.areafilter=1;
 %  PFS.YieldPlotFlag=1;
 %  PFS.AreaPlotFlag=0;
 %  PFS.TitleSuffix='';
@@ -18,7 +18,7 @@ function YieldAreaPlots(crop,PFS,NSSBase,ExternalMask)
 
 
 %
-S=OpenNetCDF([iddstring '/Crops2000/crops/' crop '_5min.nc'])
+S=opennetcdf([iddstring '/Crops2000/crops/' crop '_5min.nc'])
 Area=S.Data(:,:,1);
 Yield=S.Data(:,:,2);
 
@@ -32,8 +32,8 @@ NSS.cmap='revsummer';
 NSS.FileName=[PFS.FileNameBase NSS.TitleString];
 
 
-if PFS.AreaFilter==1
-    LogicalIncludeArea=AreaFilter(Area,Area,0.95);
+if PFS.areafilter==1
+    LogicalIncludeArea=areafilter(Area,Area,0.95);
     NSS.LogicalInclude=(LogicalIncludeArea & ExternalMask);
 else
     NSS.LogicalInclude=(ExternalMask);
@@ -55,8 +55,8 @@ NSS.Units='% of total land area';
 NSS.colorbarpercent='on';
 NSS.FileName=[PFS.FileNameBase NSS.TitleString];
 
-if PFS.AreaFilter==1
-    LogicalIncludeArea=AreaFilter(Area,Area,0.95);
+if PFS.areafilter==1
+    LogicalIncludeArea=areafilter(Area,Area,0.95);
     NSS.LogicalInclude=(LogicalIncludeArea & ExternalMask);
 else
     NSS.LogicalInclude=(ExternalMask);
@@ -83,7 +83,7 @@ PFS.AreaPlotFlag=1;
 PFS.TitleSuffix='';
 PFS.KMZFlag=0;
 PFS.FileNameBase='';
-PFS.AreaFilter=1;
+PFS.areafilter=1;
 
 NSSBase.PlotArea='africa';'southeastasia';'brazil';'southeastasia'; 'china';
 NSSBase.FastPlot='off';
@@ -107,7 +107,7 @@ PFS.AreaPlotFlag=1;
 PFS.TitleSuffix='';
 PFS.KMZFlag=0;
 PFS.FileNameBase='';
-PFS.AreaFilter=1;
+PFS.areafilter=1;
 
 NSSBase.FastPlot='off';
 NSSBase.coloraxis=[.98];

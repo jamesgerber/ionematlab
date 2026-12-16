@@ -16,7 +16,7 @@ function [NewBinMatrix,NewClimateDefs,NewCDS]=...
 %       definitions.
 %       CDS is a climate definition structure
 %
-%     See Also  SelectUniformBins GenerateJointDist
+%     See Also  SelectUniformBins generatejointdist
 %
 if nargin==0;help(mfilename);return;end
 
@@ -29,7 +29,7 @@ CategoryDataName=inputname(4);
 LogicalMask=DataMaskLogical;
 
 NewBinMatrix=LogicalMask*0-1;   %Initialize
-ii=find(LandMaskLogical);
+ii=find(landmasklogical);
 
 %C=CategoryMap(ii);
 C=CategoryMap;

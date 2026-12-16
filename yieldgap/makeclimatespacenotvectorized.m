@@ -29,7 +29,7 @@ function [BinMatrix,TempBins,WaterBins,ClimateDefs]=MakeClimateSpace(Temp,Water,
 %       ClimateDefs is a human-readable string containing climate
 %       definitions.
 %
-%     See Also  SelectUniformBins GenerateJointDist
+%     See Also  SelectUniformBins generatejointdist
 %     
 if nargin==0;help(mfilename);return;end
 

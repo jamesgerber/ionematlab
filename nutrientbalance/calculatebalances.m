@@ -28,7 +28,7 @@ FixMethod='linear';
 persistent D NDS Ndep
 
 if isempty(D)
-    D=ReadGenericCSV([adstring 'croptype_NPK.csv'],2);
+    D=readgenericcsv([adstring 'croptype_NPK.csv'],2);
     NDS=OpenGeneralNetCDF([iddstring '/misc/NitrogenDeposition/NOyTDEP_S1_5min.nc']);
     Ndep=NDS(1).Data;
     Ndep(Ndep<-9000)=0;
@@ -51,7 +51,7 @@ Nfixer=D.Nfix_High{ii};
 Nfixer
 
 
-CS=OpenNetCDF([iddstring '/crops2000/crops/' crop ...
+CS=opennetcdf([iddstring '/crops2000/crops/' crop ...
     '_5min.nc']);
 
 
@@ -59,16 +59,16 @@ Area=CS.Data(:,:,1);
 Yield=CS.Data(:,:,2);
 
 iigood=(CropMaskLogical & Area > 0 & Yield < 9e9);
-Production=Area.*Yield.*GetFiveMinGridCellAreas;
+Production=Area.*Yield.*getfivemingridcellareas;
 totalProduction=sum(Production(iigood));
 
 %% find 30th and 60th percentile weighted yields
-Y30=AreaWeightedPercentile(Area(iigood).*GetFiveMinGridCellAreas(iigood),Yield(iigood),.375);
-Y60=AreaWeightedPercentile(Area(iigood).*GetFiveMinGridCellAreas(iigood),Yield(iigood),.625);
+Y30=AreaWeightedPercentile(Area(iigood).*getfivemingridcellareas(iigood),Yield(iigood),.375);
+Y60=AreaWeightedPercentile(Area(iigood).*getfivemingridcellareas(iigood),Yield(iigood),.625);
 
 % here is some code to make sure that areas work out as expected
 %ii=find(Yield >= Y60 & Yield > 0 & Area > 0 & Area < 10);
-%sum(sum(Area(ii).*GetFiveMinGridCellAreas(ii)))
+%sum(sum(Area(ii).*getfivemingridcellareas(ii)))
 
 %%
 DryFraction=D.Dry_Fraction(ii);

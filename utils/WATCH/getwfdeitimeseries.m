@@ -113,7 +113,7 @@ jj=ii5min>.5;
 
 % us corn belt
 
-D=OpenNetCDF('Belt_North_America_maize_75_30min_perc.nc');
+D=opennetcdf('Belt_North_America_maize_75_30min_perc.nc');
 jj=logical(D.Data);
 
 

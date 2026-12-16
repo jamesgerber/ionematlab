@@ -20,4 +20,4 @@ end
 
 datastr = [outputpath cropname nutrient 'apprateFromManure.nc'];
 
-S = OpenNetCDF(datastr);
+S = opennetcdf(datastr);

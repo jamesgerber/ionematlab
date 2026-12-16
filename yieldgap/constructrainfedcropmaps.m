@@ -20,7 +20,7 @@ if politunitflag ==1
     
     path = [iddstring 'AdminBoundary2010/Raster_NetCDF/' ...
         '3_M3lcover_5min/admincodes.csv'];
-    admincodes = ReadGenericCSV(path);
+    admincodes = readgenericcsv(path);
     
     % build list of 5-letter/number codes for state-level entries and a
     % list of 3-letter/number codes for country-level entries
@@ -115,13 +115,13 @@ for IP = IPvec
         
         
         % get crop data
-        %    S=OpenNetCDF([iddstring '/Crops2000/crops/' name '_5min.nc']);
+        %    S=opennetcdf([iddstring '/Crops2000/crops/' name '_5min.nc']);
         S=getcropdata(cropname,DataYear);
         a=S.Data(:,:,1);
         y=S.Data(:,:,2);
         a(a>9e9)=0;
         y(y>9e9)=0;
-        a = a.*GetFiveMinGridCellAreas;
+        a = a.*getfivemingridcellareas;
         
         % get political unit source info from crop data
         yielddq = S.Data(:,:,4);
@@ -277,7 +277,7 @@ for IP = IPvec
         
         
         %%  Irrigated crops
-        S=OpenNetCDF([iddstring '/Crops2000/crops/' cropname '_5min.nc']);
+        S=opennetcdf([iddstring '/Crops2000/crops/' cropname '_5min.nc']);
         a=S.Data(:,:,1);
         y=S.Data(:,:,2);
         

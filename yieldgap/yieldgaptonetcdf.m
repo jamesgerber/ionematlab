@@ -57,7 +57,7 @@ return
 
 %%% example code
 
-C=ReadGenericCSV('croptype_NPK.csv',2);
+C=readgenericcsv('croptype_NPK.csv',2);
 
 %for j=1:length(C.CROPNAME);
     for j=[1:41 43:45 47:119 121:length(C.CROPNAME) ]

@@ -33,7 +33,7 @@ end
 %tmp = exist(datastr) + exist([datastr '.gz']);
 tmp = exist(datastr) + exist([datastr '.gz']) + exist(datastr_ncmat);
 if tmp > 1
-    S = OpenNetCDF(datastr);
+    S = opennetcdf(datastr);
     existflag = 1;
 else
     warning(['No ' cropname ' ' nutlabel ' fertilizer file found.']);

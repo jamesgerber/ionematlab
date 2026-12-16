@@ -18,28 +18,28 @@ disp(['You are running version ' verno ' of fertilizermaps'])
 tic
 
 disp('Reading input CSV files')
-% ReadGenericCSV.m converts a CSV file into a MATLAB structure where each
+% readgenericcsv.m converts a CSV file into a MATLAB structure where each
 % column of the CSV file becomes an element of the structure.
 %load fertinput;
-% % % % inputfile = ReadGenericCSV('subnationalfert2.csv');
+% % % % inputfile = readgenericcsv('subnationalfert2.csv');
 countrycodes = unique(inputfile.ctry_code);
 tmp = strmatch('new',countrycodes); % remove any "new_snu" issues
 countrycodes(tmp) = [];
-cropinput = ReadGenericCSV('proxylist.csv');
+cropinput = readgenericcsv('proxylist.csv');
 datalist = cropinput.datalist;
 proxylist = cropinput.proxylist;
-faoinput = ReadGenericCSV('FAO_0307avg.csv');
+faoinput = readgenericcsv('FAO_0307avg.csv');
 disp('Reading input netCDF files')
 SystemGlobals;
 path = [IoneDataDir 'misc/area_ha_5min.nc'];
-[DS] = OpenNetCDF(path);
+[DS] = opennetcdf(path);
 gridcellareas = DS.Data;
 path = [IoneDataDir 'AdminBoundary2005/Raster_NetCDF/3_M3lcover_5min/' ...
     'admincodes.csv'];
-admincodes = ReadGenericCSV(path);
+admincodes = readgenericcsv(path);
 path = [IoneDataDir 'AdminBoundary2005/Raster_NetCDF/3_M3lcover_5min/' ...
     'admin_5min.nc'];
-[DS] = OpenNetCDF(path);
+[DS] = opennetcdf(path);
 AdminGrid = DS.Data;
 load 5mincountries; % load 5min co_outlines for countries, plus the
 % corresponding lookup tables - co_codes (country codes) and co_numbers,
@@ -110,7 +110,7 @@ for n = 1%%%%%%%%%%%%%%%%%%%%:3
         disp(['working on ' cropname]);
         x = ([cropname '_5min.nc']);
         path = [IoneDataDir 'Crops2000/crops/' x];
-        [DS] = OpenNetCDF(path);
+        [DS] = opennetcdf(path);
         tmp = DS.Data(:,:,1);
         tmp(tmp > 100) = NaN;
         ii = find(tmp < 2 & tmp > 0);
@@ -226,7 +226,7 @@ for n = 1%%%%%%%%%%%%%%%%%%%%:3
                                 'the ' cropname ' map']);
                             
                             filestr = [cropname '_' nutrient '_apprate_ver' verno '.nc'];
-                            DS = OpenNetCDF(filestr);
+                            DS = opennetcdf(filestr);
                             appratemap = DS.Data(:,:,1);
                             ii = find(appratemap > -10 & outline > 0);
                             appratemap(ii) = countrydata;
@@ -256,7 +256,7 @@ for n = 1%%%%%%%%%%%%%%%%%%%%:3
         cropname = croplist{c};
         disp(['Filling in data for ' cropname]);
         filestr = [cropname '_' nutrient '_apprate_ver' verno '.nc'];
-        DS = OpenNetCDF(filestr);
+        DS = opennetcdf(filestr);
         appratemap = DS.Data(:,:,1);
         ii = find(appratemap < -100);
         appratemap(ii) = NaN;
@@ -385,7 +385,7 @@ for n = 1%%%%%%%%%%%%%%%%%%%%:3
             
             cropname = croplist{c};
             filestr = [cropname '_' nutrient '_apprate_ver' verno '.nc'];
-            DS = OpenNetCDF(filestr);
+            DS = opennetcdf(filestr);
             
             jj = find(DS.Data < 0); % put all no data and -9 values to zero
             DS.Data(jj) = 0;
@@ -412,7 +412,7 @@ for n = 1%%%%%%%%%%%%%%%%%%%%:3
         cropname = croplist{c};
         disp(['Scaling ' cropname ' data to ensure FAO consistency']);
         filestr = [cropname '_' nutrient '_apprate_ver' verno '.nc'];
-        DS = OpenNetCDF(filestr);
+        DS = opennetcdf(filestr);
         appratemap = DS.Data(:,:,1);
         ii = find(appratemap < -100);
         appratemap(ii) = NaN;

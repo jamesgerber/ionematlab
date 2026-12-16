@@ -48,7 +48,7 @@ else
     % load model info
     filestr = [iddstring 'ClimateBinAnalysis/YieldModel/' ...
         cropname '_m3yieldmodeldata_VL_MBM.csv'];
-    MS = ReadGenericCSV(filestr);
+    MS = readgenericcsv(filestr);
     
     % initialize yield ceiling map and cycle through bins
     rfycmap = zeros(4320,2160);

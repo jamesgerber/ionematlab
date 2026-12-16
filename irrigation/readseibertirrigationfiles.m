@@ -97,7 +97,7 @@ for j=55:length(a);
     b=dlmread([FileDir ThisName],' ',6,0);
     %end
     
-    NewData=0*LandMaskLogical;
+    NewData=0*landmasklogical;
     
     
     % need to choose one of these lines

@@ -31,7 +31,7 @@ MakeGlobalMaps=1;
 % Get Area per grid cell (sort of silly ... should probably just put
 % analytical expression into a function)
 
-[Long,Lat,FiveMinGridCellAreas]=GetFiveMinGridCellAreas;
+[Long,Lat,FiveMinGridCellAreas]=getfivemingridcellareas;
 [Lat2d,Long2d]=meshgrid(Lat,Long);
 
 AllIndices=1:9331200;
@@ -67,7 +67,7 @@ for j=5
     areafilter=NS.col7(j);
     
     %% read in crop netCDF file, extract area fraction.
-    CropData=OpenNetCDF(croppath);
+    CropData=opennetcdf(croppath);
     AreaFraction=CropData.Data(:,:,1);
     AreaFraction(find(AreaFraction>1e10))=NaN;
     
@@ -82,7 +82,7 @@ for j=5
     
     if RachelClimateMask==1
         disp(['loading ' suitpath]);
-        [Long,Lat,ClimateMask]=OpenNetCDF(suitpath);
+        [Long,Lat,ClimateMask]=opennetcdf(suitpath);
         for m=1:100
             ClimateDefs{m}=['bin ' int2str(m)];
         end
@@ -95,10 +95,10 @@ for j=5
         a=DS.Suitability{j};
         GDDTempstr=a(end-6);
         
-        [Long,Lat,GDD]=OpenNetCDF(['~jsgerber/sandbox/jsg003_YieldGapWork/' ...
+        [Long,Lat,GDD]=opennetcdf(['~jsgerber/sandbox/jsg003_YieldGapWork/' ...
             'GDDCode/GDD' GDDTempstr '.nc']);
         
-        [Long,Lat,Prec]=OpenNetCDF(['/Users/jsgerber/sandbox/jsg003_YieldGapWork/GDDCode/PrecWhenGDD' ...
+        [Long,Lat,Prec]=opennetcdf(['/Users/jsgerber/sandbox/jsg003_YieldGapWork/GDDCode/PrecWhenGDD' ...
             GDDTempstr '.nc']);
         %      NumBins=10;
         %      GDDBinEdges=SelectUniformBins(GDD8(DataMaskIndices),NumBins);

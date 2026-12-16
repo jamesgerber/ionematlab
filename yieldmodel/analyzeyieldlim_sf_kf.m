@@ -120,7 +120,7 @@ end
 % load model info (VL LM OR VL MBM)
 filestr = [iddstring 'ClimateBinAnalysis/YieldModel/' ...
     cropname '_m3yieldmodeldata_' modelname '.csv'];
-MS = ReadGenericCSV(filestr);
+MS = readgenericcsv(filestr);
 
 % what to do about "missing" coefficients?
 if AYLoptions.adjCflag == 1
@@ -130,7 +130,7 @@ if AYLoptions.adjCflag == 1
         'lacking bin-specific coefficients for particular inputs']);
     filestr = [iddstring 'ClimateBinAnalysis/YieldModel/cvsYmax_' ...
         modelname '.csv'];
-    CS = ReadGenericCSV(filestr);
+    CS = readgenericcsv(filestr);
     ii = strmatch(cropname,CS.cropname);
     N_creg_slope = CS.N_slope(ii);
     N_creg_yint = CS.N_y_int(ii);

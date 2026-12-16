@@ -42,7 +42,7 @@ catch
 end
 
 
-[Long,Lat,FiveMinGridCellAreas]=GetFiveMinGridCellAreas;
+[Long,Lat,FiveMinGridCellAreas]=getfivemingridcellareas;
 
 for N=Nspace;
     for jcrop=jcropvector
@@ -80,7 +80,7 @@ for N=Nspace;
         
         
         %% read in crop netCDF file, extract area fraction.
-        CropData=OpenNetCDF(croppath);
+        CropData=opennetcdf(croppath);
         
         
         AreaFraction=CropData.Data(:,:,1);
@@ -95,9 +95,9 @@ for N=Nspace;
         CultivatedArea=AreaFraction.*FiveMinGridCellAreas;
         Production=CultivatedArea.*Yield;
         
-        %% let's just remove points for AreaFilter
+        %% let's just remove points for areafilter
         
- %       LogicalIndex=AreaFilter(CultivatedArea,CultivatedArea);
+ %       LogicalIndex=areafilter(CultivatedArea,CultivatedArea);
  %       CultivatedArea(~LogicalIndex)=0;
              
         
@@ -130,7 +130,7 @@ for N=Nspace;
         if exist([FileName '.nc'])==2
             disp(['Already have ' FileName '.nc'])
         else
-            [Long,Lat,Heat]=OpenNetCDF([GDDBaseDir ...
+            [Long,Lat,Heat]=opennetcdf([GDDBaseDir ...
                 HeatFlag GDDTempstr '.nc']);
             
             switch WetFlag

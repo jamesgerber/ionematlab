@@ -25,7 +25,7 @@ IsValidData=(CropMaskLogical & XXX < 1e15 & isfinite(XXX) & Area>eps & isfinite(
     XXX > -8e8 & YYY > -8e8 );
 
 W=Area(IsValidData); %Weight is the area, but only for these points.
-[jp,xbins,ybins,XBinEdges,YBinEdges]=GenerateJointDist(XXX(IsValidData),YYY(IsValidData),Nsurface,Nsurface,W);
+[jp,xbins,ybins,XBinEdges,YBinEdges]=generatejointdist(XXX(IsValidData),YYY(IsValidData),Nsurface,Nsurface,W);
 
 %jpmax=monotonicdistribution(jp);
 
@@ -141,7 +141,7 @@ ycr=YYY(GoodList);
 Acr=A(GoodList);
 %% now make a plot with the contour-rejected points
 if debugplots==1
-    [jp,xbins,ybins]=GenerateJointDist(xcr,ycr,XBinEdges,YBinEdges,W);
+    [jp,xbins,ybins]=generatejointdist(xcr,ycr,XBinEdges,YBinEdges,W);
 
     figure
     surface(double(xbins),double(ybins),double(jp).');

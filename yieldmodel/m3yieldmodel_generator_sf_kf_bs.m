@@ -70,7 +70,7 @@ disp(['running yield model with bootstrap, ' ...
     num2str(bootstrapreps) ' samples per bin']);
 filestr = [iddstring 'ClimateBinAnalysis/YieldModel/' ...
     input.cropname '_m3yieldmodeldata_' modelname '.csv'];
-MS = ReadGenericCSV(filestr);
+MS = readgenericcsv(filestr);
 
 % initialize raw bootstrap output
 outputraw = cell(1+(100.*length(bootstrapvector)),8);

@@ -53,7 +53,7 @@ plot(FilteredCropTable(:,2),FilteredCropTable(:,1),'.')
 ylabel('Yield')
 xlabel('Area')
 
-GenerateJointDist(FilteredCropTable(:,2),FilteredCropTable(:,1),20,20);
+generatejointdist(FilteredCropTable(:,2),FilteredCropTable(:,1),20,20);
 ylabel('Yield')
 xlabel('Area')
 title(['Joint Distribution of Yield and Area. ' cropname ' Climate bin ' int2str(ibin) '. Min pts/country=' int2str(MinNumPoints)]);

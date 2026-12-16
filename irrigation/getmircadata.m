@@ -31,7 +31,7 @@ end
 if dtcode < 4
     
     % open mirca crop number lookup table
-    mircatable = ReadGenericCSV([iddstring ...
+    mircatable = readgenericcsv([iddstring ...
         'Irrigation/MIRCA2000_processed/mircacroptable.csv']);
 
     % open irrigation data

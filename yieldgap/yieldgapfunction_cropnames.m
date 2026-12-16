@@ -162,7 +162,7 @@ end
 %%% Preliminaries
 
 % Get Area per grid cell
-[Long,Lat,FiveMinGridCellAreas]=GetFiveMinGridCellAreas;
+[Long,Lat,FiveMinGridCellAreas]=getfivemingridcellareas;
 [Lat2d,Long2d]=meshgrid(Lat,Long);
 
 

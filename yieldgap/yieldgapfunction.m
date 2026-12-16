@@ -165,7 +165,7 @@ end
 %%% Preliminaries
 
 % Get Area per grid cell
-[Long,Lat,FiveMinGridCellAreas]=GetFiveMinGridCellAreas;
+[Long,Lat,FiveMinGridCellAreas]=getfivemingridcellareas;
 [Lat2d,Long2d]=meshgrid(Lat,Long);
 
 
@@ -224,7 +224,7 @@ if QuietFlag==0
 end
 
 %% read in crop netCDF file, extract area fraction.
-CropData=OpenNetCDF(croppath);
+CropData=opennetcdf(croppath);
 AreaFraction=CropData.Data(:,:,1);
 AreaFraction(AreaFraction>1e10)=NaN;
 

@@ -15,10 +15,10 @@ try
     S=Sv(7);
     netcdfmap(S)
     
-    S=OpenNetCDF('surta.nc');
+    S=opennetcdf('surta.nc');
     nsg(S.Data,'units',S.units,'title',S.Title,'filename','figures/')
     
-    S=OpenNetCDF('vegtype.nc');
+    S=opennetcdf('vegtype.nc');
     nsg(S.Data,'units',S.units,'title',S.Title,'filename','figures/')
     
     %  prec.clim.nc	surta.nc	topo.clim.nc
